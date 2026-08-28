@@ -1,0 +1,277 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+//FOR TESTING PURPOSES ONLY - ANTON
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        OffenseTracker OT = new OffenseTracker();
+        rooms room = new rooms(801);
+        ArrayList<Integer> roomnumber = new ArrayList<>();
+        roomnumber.add(801);
+        roomnumber.add(802);
+        roomnumber.add(803);
+        String schooemail;
+        // example email and password only - angelo reyes
+        String emailanton = "antonepino";
+        int passanton =67;
+        System.out.println("Welcome to iFind");
+        do {
+            LOGIN ifind = new LOGIN(emailanton,passanton);
+            System.out.print("Enter school email: ");
+            schooemail = sc.nextLine();
+
+            if (schooemail.equals(emailanton)) {
+                System.out.print("enter password: ");
+                passanton = sc.nextInt();
+                sc.nextLine();
+                ifind.setPassword(passanton);
+                System.out.println("login success");
+                break;
+            } else {
+                System.out.println("Invalid school email");
+            }
+            ifind.setSchoolemail(schooemail);
+        } while (!schooemail.equals(emailanton));
+
+        int choice;
+        int roomchoice;
+        do {
+            System.out.println();
+            System.out.println("1.MAP");
+            System.out.println("2.Offense tracker");
+            System.out.println("3.SETTINGS");
+            System.out.println("4.LOG OUT");
+            System.out.print("enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    do {
+                        System.out.println();
+                        System.out.println("1.return to main menu");
+                        System.out.println("ROOMS:");
+                        System.out.println("ROOM 801");
+                        System.out.println("ROOM 802");
+                        System.out.println("ROOM 803");
+                        System.out.print("enter room choice or press 1 to return: ");
+                        roomchoice = sc.nextInt();
+                        sc.nextLine();
+                        room.setRooms(roomchoice);
+                        if(roomnumber.contains(roomchoice)){
+                            System.out.println("room found");
+                            rooms ROOM = new rooms(roomchoice);
+                            ROOM.displayRoomdirection();
+                        }
+                        else if(roomchoice ==1){
+                            System.out.println("returning to main menu");
+                        }
+                        else {
+                            System.out.println("room not found");
+                        }
+                    } while(roomchoice!=1);
+                    break;
+
+                case 2:
+                    int offensechoice;
+                    do {
+                        System.out.println();
+                        System.out.println("record an offense tracker list");
+                        System.out.println("1.minor offense");
+                        System.out.println("2.major offense");
+                        System.out.println("3.display offenses");
+                        System.out.println("4. return to main menu");
+                        System.out.print("enter choice: ");
+                        offensechoice = sc.nextInt();
+                        sc.nextLine();
+                        switch (offensechoice) {
+                            case 1:
+                                System.out.println();
+                                OT.recordMinor();
+                                break;
+                            case 2:
+                                System.out.println();
+                                OT.recordMajor();
+                                break;
+                            case 3:
+                                System.out.println();
+                                OT.displayStatus();
+                                break;
+                            case 4:
+                                System.out.println();
+                                System.out.println("returning to main menu");
+                                break;
+                            default:
+                                System.out.println("invalid choice");
+                                break;
+                        }
+                    } while (offensechoice != 4);
+                    break;
+
+                case 3:
+                    int settinschoice;
+                    do {
+                        System.out.println();
+                        System.out.println("settings menu");
+                        System.out.println("1.turn on light mode");
+                        System.out.println("2.about");
+                        System.out.println("3.account info");
+                        System.out.println("4.return to main menu");
+                        System.out.print("enter choice: ");
+                        settinschoice = sc.nextInt();
+                        sc.nextLine();
+                        switch (settinschoice) {
+                            case 1:
+                                System.out.println();
+                                System.out.println("turning on light mode");
+                                break;
+                            case 2:
+                                System.out.println();
+                                System.out.println("iFind is for the iacademy map where new students can use this to locate which room are they going");
+                                System.out.println("iDiscipline is a offense tracker only applicable for OSAS and it is use for students who commited a major or minor offense");
+                                break;
+                            case 3:
+                                LOGIN ifind = new LOGIN(emailanton , passanton);
+                                System.out.println();
+                                ifind.displayAccountinfo();
+                                break;
+                            case 4:
+                                System.out.println();
+                                System.out.println("returning to main menu");
+                                break;
+                            default:
+                                System.out.println();
+                                System.out.println("invalid choice");
+                                break;
+                        }
+                    } while (settinschoice != 4);
+                    break;
+
+                case 4:
+                    System.out.println("thank you for using our app");
+                    break;
+
+                default:
+                    System.out.println("you're wrong");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
+
+
+
+
+LOGIN CLASS
+public class LOGIN {
+    private String schoolemail;
+    private int password;
+    LOGIN(String schoolemail,int password){
+        this.schoolemail = schoolemail;
+        this.password = password;
+    }
+
+    public void setPassword(int password) {
+        this.password = password;
+    }
+
+
+    public void setSchoolemail(String schoolemail) {
+        this.schoolemail = schoolemail;
+    }
+    public void displayAccountinfo(){
+        System.out.println("Account email: " + schoolemail);
+        System.out.println("Password: " + password);
+    }
+}
+
+
+
+
+ROOM CLASS
+public class rooms {
+    private int rooms;
+
+    public rooms(int rooms) {
+        this.rooms = rooms;
+    }
+
+    public int getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(int rooms) {
+        this.rooms = rooms;
+    }
+
+    public void displayRoomdirection() {
+        System.out.println();
+        System.out.println("ROOM:" + getRooms());
+        if (rooms == 801) {
+            System.out.println("STRAIGHT ELEVATOR");
+            System.out.println("left");
+            System.out.println("right");
+            System.out.println("straight");
+            System.out.println("right");
+        } else if(rooms == 802){
+            System.out.println("STRAIGHT ELEVATOR");
+            System.out.println("right");
+            System.out.println("FAH");
+            System.out.println("FAH");
+            System.out.println("right");
+        } else if(rooms == 803){
+            System.out.println("STRAIGHT ELEVATOR");
+            System.out.println("left");
+            System.out.println("left");
+            System.out.println("right");
+            System.out.println("FAH");
+        }
+    }
+}
+
+
+
+
+OffenseTracker Class
+class OffenseTracker {
+    private int majorOffenses = 0;
+    private int minorOffenses = 0;
+
+    public void recordMajor() {
+        majorOffenses++;
+        System.out.println("OSAS recorded a major offense.");
+    }
+
+    public void recordMinor() {
+        minorOffenses++;
+        System.out.println("OSAS recorded a minor offense.");
+
+        if (minorOffenses % 5 == 0) {
+            majorOffenses++;
+            System.out.println("5 minor offenses reached → 1 major offense added automatically.");
+        }
+    }
+
+    public void displayStatus() {
+        System.out.println("\n--- Offense Tracker ---");
+        System.out.println("Major Offenses: " + majorOffenses);
+        System.out.println("Minor Offenses: " + minorOffenses);
+
+
+        if (majorOffenses > 0) {
+            System.out.println("Not eligible for Student Award or Academic Award.");
+            System.out.println("️WARNING: Even one major offense is serious. Avoid committing more.");
+        } else if (minorOffenses > 0) {
+            System.out.println("Not eligible for Student Award.");
+            System.out.println("Eligible for Academic Award.");
+        } else {
+            System.out.println("Eligible for both Student Award and Academic Award.");
+        }
+
+        if (majorOffenses >= 5) {
+            System.out.println("You have reached 5 major offenses. You are EXPELLED.");
+        }
+    }
+}
